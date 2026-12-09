@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Dashboard — RekamMedis</title>
+  <style>
+    :root {
+      --ink: #172b4d;
+      --muted: #718096;
+      --line: #e8edf4;
+      --surface: #ffffff;
+      --canvas: #f4f7fb;
+      --blue: #2878e5;
+      --blue-soft: #eaf2ff;
+      --teal: #18a999;
+      --teal-soft: #e6f7f4;
+      --purple: #805ad5;
+      --purple-soft: #f1edfc;
+      --orange: #e89a35;
+      --orange-soft: #fff4e5;
+      --nav: #142a4a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    button { font: inherit; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 252px;
+      flex: 0 0 252px;
+      padding: 28px 18px;
+      background: var(--nav);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 12px; margin-bottom: 42px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center; background: #2878e5; color: white;
+      font-size: 23px; font-weight: 700;
+    }
+    .brand strong { display: block; font-size: 16px; letter-spacing: -.3px; }
+    .brand small { display: block; color: #9fb3d0; font-size: 11px; margin-top: 3px; }
+    .nav-label { color: #8196b5; padding: 0 12px; margin: 0 0 12px; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 13px; padding: 12px 13px; margin: 3px 0;
+      border-radius: 10px; color: #bac8dc; text-decoration: none; font-size: 13px;
+    }
+    .nav-link.active { background: #223f67; color: #fff; font-weight: 600; }
+    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
+    .sidebar-note { margin-top: auto; padding: 15px; border: 1px solid #2d4568; border-radius: 12px; color: #b8c6da; font-size: 11px; line-height: 1.6; }
+    .sidebar-note strong { display: block; color: #fff; font-size: 12px; margin-bottom: 4px; }
+    .main { flex: 1; min-width: 0; padding: 30px 38px 40px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 31px; }
+    .eyebrow { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+    h1 { font-size: clamp(23px, 3vw, 29px); letter-spacing: -.8px; margin: 0; }
+    .top-actions { display: flex; gap: 12px; align-items: center; }
+    .today { color: var(--muted); font-size: 12px; }
+    .avatar { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; background: #dceaff; color: #2367c4; font-weight: 700; font-size: 13px; }
+    .welcome { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .welcome p { color: var(--muted); font-size: 13px; margin: 7px 0 0; }
+    .period { border: 1px solid var(--line); background: white; color: #52627a; padding: 10px 13px; border-radius: 9px; font-size: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-card, .panel { background: var(--surface); border: 1px solid #edf0f5; border-radius: 14px; box-shadow: 0 4px 14px rgba(27, 49, 80, .025); }
+    .stat-card { padding: 19px; min-height: 147px; }
+    .stat-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .stat-icon { width: 35px; height: 35px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; }
+    .blue { background: var(--blue-soft); color: var(--blue); }
+    .teal { background: var(--teal-soft); color: var(--teal); }
+    .purple { background: var(--purple-soft); color: var(--purple); }
+    .orange { background: var(--orange-soft); color: var(--orange); }
+    .stat-number { font-size: 29px; font-weight: 700; letter-spacing: -.8px; margin: 15px 0 5px; }
+    .stat-foot { color: #8996a9; font-size: 11px; }
+    .stat-foot strong { color: #21a17c; font-weight: 600; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, .9fr); gap: 18px; }
+    .panel { padding: 21px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .panel-heading h2 { font-size: 15px; margin: 0; letter-spacing: -.2px; }
+    .panel-heading p { color: var(--muted); font-size: 11px; margin: 5px 0 0; }
+    .text-button { color: var(--blue); background: none; border: 0; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .gender-summary { display: flex; align-items: center; gap: 20px; padding: 7px 0 16px; }
+    .donut {
+      --male: 50%; width: 132px; height: 132px; flex: 0 0 132px; border-radius: 50%;
+      background: conic-gradient(var(--blue) 0 var(--male), #f0a13b var(--male) 100%);
+      position: relative; display: grid; place-items: center;
+    }
+    .donut::after { content: ""; position: absolute; width: 88px; height: 88px; border-radius: 50%; background: white; }
+    .donut-center { position: relative; z-index: 1; text-align: center; }
+    .donut-center strong { display: block; font-size: 22px; }
+    .donut-center span { color: var(--muted); font-size: 10px; }
+    .legend { flex: 1; }
+    .legend-row { display: flex; justify-content: space-between; align-items: center; margin: 13px 0; font-size: 12px; }
+    .legend-label { display: flex; gap: 8px; align-items: center; color: #58677c; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+    .dot.female { background: #f0a13b; }
+    .legend-row strong { font-size: 12px; }
+    .gender-note { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .table-panel { margin-top: 18px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; min-width: 520px; }
+    th { color: #8a97a9; font-size: 10px; font-weight: 600; letter-spacing: .45px; text-transform: uppercase; padding: 0 12px 12px; }
+    td { border-top: 1px solid #f0f2f6; padding: 12px; font-size: 11px; color: #58677c; }
+    td:first-child { color: var(--ink); font-weight: 600; }
+    .patient-cell { display: flex; align-items: center; gap: 9px; }
+    .patient-avatar { width: 29px; height: 29px; border-radius: 9px; background: #eef4fc; color: #4775ae; display: grid; place-items: center; font-weight: 700; font-size: 10px; }
+    .patient-id { color: #8b98aa; font-weight: 400; display: block; margin-top: 2px; font-size: 9px; }
+    .badge { display: inline-block; background: #e8f7f0; color: #26855d; padding: 5px 8px; border-radius: 20px; font-size: 9px; }
+    .empty { color: var(--muted); text-align: center; padding: 24px; }
+    footer { color: #9aa5b4; font-size: 10px; margin-top: 20px; text-align: right; }
+    @media (max-width: 1050px) { .sidebar { width: 215px; flex-basis: 215px; } .main { padding: 26px 24px; } .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 760px) {
+      .sidebar { width: 65px; flex-basis: 65px; padding: 18px 9px; align-items: center; }
+      .brand { padding: 0; margin-bottom: 34px; } .brand-mark { width: 42px; height: 42px; }
+      .brand > div:last-child, .nav-label, .nav-link span:last-child, .sidebar-note { display: none; }
+      .nav-link { justify-content: center; padding: 12px 8px; width: 47px; }
+      .nav-icon { font-size: 18px; }
+      .main { padding: 22px 18px 30px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .gender-panel { grid-row: 1; }
+    }
+    @media (max-width: 480px) {
+      .main { padding: 18px 13px 25px; }
+      .topbar { margin-bottom: 25px; }
+      .today { display: none; }
+      .welcome { align-items: flex-start; flex-direction: column; }
+      .stats { gap: 10px; }
+      .stat-card { padding: 14px; min-height: 135px; }
+      .stat-number { font-size: 25px; }
+      .stat-label { font-size: 11px; }
+      .panel { padding: 16px; }
+      .gender-summary { gap: 12px; }
+      .donut { width: 112px; height: 112px; flex-basis: 112px; }
+      .donut::after { width: 74px; height: 74px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✚</div>
+        <div><strong>RekamMedis</strong><small>Panel Administrasi</small></div>
+      </div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav>
+        <a class="nav-link active" href="#dashboard" aria-current="page"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link" href="#pasien"><span class="nav-icon">♙</span><span>Data Pasien</span></a>
+        <a class="nav-link" href="#laporan"><span class="nav-icon">▤</span><span>Laporan</span></a>
+      </nav>
+      <div class="sidebar-note"><strong>Informasi</strong>Data yang ditampilkan masih berupa data contoh untuk keperluan demonstrasi.</div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div><p class="eyebrow">Aplikasi Rekam Medis</p><h1>Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="avatar" aria-label="Admin">AD</div></div>
+      </header>
+
+      <section class="welcome" aria-label="Ringkasan dashboard">
+        <div><h2 style="font-size:17px;margin:0">Selamat datang 👋</h2><p>Berikut ringkasan data pasien yang tercatat.</p></div>
+        <div class="period" id="period">Periode: —</div>
+      </section>
+
+      <section class="stats" aria-label="Statistik pasien">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Total Pasien</span><span class="stat-icon blue" aria-hidden="true">♙</span></div>
+          <div class="stat-number" id="totalPatients">0</div><div class="stat-foot">Seluruh pasien terdaftar</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Pasien Bulan Ini</span><span class="stat-icon teal" aria-hidden="true">▣</span></div>
+          <div class="stat-number" id="monthlyPatients">0</div><div class="stat-foot"><strong id="monthName">—</strong> · pasien baru</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Pasien Laki-laki</span><span class="stat-icon purple" aria-hidden="true">♂</span></div>
+          <div class="stat-number" id="malePatients">0</div><div class="stat-foot" id="malePercent">0% dari total pasien</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Pasien Perempuan</span><span class="stat-icon orange" aria-hidden="true">♀</span></div>
+          <div class="stat-number" id="femalePatients">0</div><div class="stat-foot" id="femalePercent">0% dari total pasien</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel table-panel" id="pasien">
+          <div class="panel-heading"><div><h2>Pasien Terbaru</h2><p>Data pasien yang baru ditambahkan</p></div><button class="text-button" type="button" id="showAll">Lihat semua →</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama Pasien</th><th>Jenis Kelamin</th><th>Tanggal Daftar</th><th>Status</th></tr></thead>
+              <tbody id="patientRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel gender-panel" id="laporan">
+          <div class="panel-heading"><div><h2>Pasien Berdasarkan Jenis Kelamin</h2><p>Komposisi seluruh pasien</p></div></div>
+          <div class="gender-summary">
+            <div class="donut" id="genderDonut" role="img" aria-label="Diagram jenis kelamin pasien"><div class="donut-center"><strong id="genderTotal">0</strong><span>Pasien</span></div></div>
+            <div class="legend">
+              <div class="legend-row"><span class="legend-label"><i class="dot"></i>Laki-laki</span><strong id="maleLegend">0</strong></div>
+              <div class="legend-row"><span class="legend-label"><i class="dot female"></i>Perempuan</span><strong id="femaleLegend">0</strong></div>
+            </div>
+          </div>
+          <div class="gender-note">Data jenis kelamin membantu melihat ringkasan demografi pasien yang terdaftar.</div>
+        </article>
+      </section>
+      <footer>RekamMedis · Dashboard statistik pasien</footer>
+    </main>
+  </div>
+  <script>
+    // Data contoh. Ganti array ini dengan data pasien dari formulir atau penyimpanan aplikasi.
+    const today = new Date();
+    const daysAgo = (days) => {
+      const date = new Date(today);
+      date.setDate(date.getDate() - days);
+      return date;
+    };
+    const patients = [
+      { id: "RM-001", name: "Siti Aminah", gender: "Perempuan", registeredAt: daysAgo(1) },
+      { id: "RM-002", name: "Budi Santoso", gender: "Laki-laki", registeredAt: daysAgo(2) },
+      { id: "RM-003", name: "Dewi Lestari", gender: "Perempuan", registeredAt: daysAgo(4) },
+      { id: "RM-004", name: "Ahmad Fauzi", gender: "Laki-laki", registeredAt: daysAgo(6) },
+      { id: "RM-005", name: "Rina Marlina", gender: "Perempuan", registeredAt: daysAgo(9) },
+      { id: "RM-006", name: "Andi Pratama", gender: "Laki-laki", registeredAt: daysAgo(12) },
+      { id: "RM-007", name: "Nur Hidayah", gender: "Perempuan", registeredAt: daysAgo(18) },
+      { id: "RM-008", name: "Dedi Kurniawan", gender: "Laki-laki", registeredAt: daysAgo(35) },
+      { id: "RM-009", name: "Maya Putri", gender: "Perempuan", registeredAt: daysAgo(62) },
+      { id: "RM-010", name: "Rizky Ramadhan", gender: "Laki-laki", registeredAt: daysAgo(95) },
+      { id: "RM-011", name: "Lina Kartika", gender: "Perempuan", registeredAt: daysAgo(140) },
+      { id: "RM-012", name: "Agus Setiawan", gender: "Laki-laki", registeredAt: daysAgo(210) }
+    ];
+
+    const formatDate = (date) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(date);
+    const monthName = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(today);
+    const males = patients.filter((patient) => patient.gender === "Laki-laki").length;
+    const females = patients.filter((patient) => patient.gender === "Perempuan").length;
+    const thisMonth = patients.filter((patient) => patient.registeredAt.getMonth() === today.getMonth() && patient.registeredAt.getFullYear() === today.getFullYear()).length;
+    const total = patients.length;
+
+    document.getElementById("today").textContent = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(today);
+    document.getElementById("period").textContent = `Periode: ${monthName}`;
+    document.getElementById("monthName").textContent = monthName;
+    document.getElementById("totalPatients").textContent = total;
+    document.getElementById("monthlyPatients").textContent = thisMonth;
+    document.getElementById("malePatients").textContent = males;
+    document.getElementById("femalePatients").textContent = females;
+    document.getElementById("malePercent").textContent = `${total ? Math.round((males / total) * 100) : 0}% dari total pasien`;
+    document.getElementById("femalePercent").textContent = `${total ? Math.round((females / total) * 100) : 0}% dari total pasien`;
+    document.getElementById("genderTotal").textContent = total;
+    document.getElementById("maleLegend").textContent = males;
+    document.getElementById("femaleLegend").textContent = females;
+    document.getElementById("genderDonut").style.setProperty("--male", `${total ? (males / total) * 100 : 0}%`);
+
+    const rows = document.getElementById("patientRows");
+    const renderPatients = (data) => {
+      rows.innerHTML = data.length ? data.map((patient) => {
+        const initials = patient.name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+        return `<tr><td><div class="patient-cell"><span class="patient-avatar">${initials}</span><span>${patient.name}<span class="patient-id">${patient.id}</span></span></div></td><td>${patient.gender}</td><td>${formatDate(patient.registeredAt)}</td><td><span class="badge">Terdaftar</span></td></tr>`;
+      }).join("") : '<tr><td class="empty" colspan="4">Belum ada data pasien.</td></tr>';
+    };
+    renderPatients(patients.slice(0, 5));
+    document.getElementById("showAll").addEventListener("click", (event) => {
+      const expanded = event.currentTarget.dataset.expanded === "true";
+      renderPatients(expanded ? patients.slice(0, 5) : patients);
+      event.currentTarget.dataset.expanded = String(!expanded);
+      event.currentTarget.textContent = expanded ? "Lihat semua →" : "Tampilkan lebih sedikit ↑";
+    });
+  </script>
+</body>
+</html>
