@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Data Pasien — RekamMedis</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">✚</div><div><strong>RekamMedis</strong><small>Panel Administrasi</small></div></div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav>
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link active" href="pasien.html" aria-current="page"><span class="nav-icon">♙</span><span>Data Pasien</span></a>
+        <a class="nav-link" href="laporan.html"><span class="nav-icon">▤</span><span>Laporan</span></a>
+      </nav>
+      <div class="sidebar-note"><strong>Informasi</strong>Data pasien disimpan pada penyimpanan lokal browser ini.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">Aplikasi Rekam Medis</p><h1>Data Pasien</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="avatar" aria-label="Admin">AD</div></div>
+      </header>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Daftar Pasien</h2><p>Tambah, cari, edit, dan hapus data pasien.</p></div></div>
+        <div class="patient-tools">
+          <div class="patient-filters">
+            <input class="field-control" id="patientSearch" type="search" placeholder="Cari Nomor RM, nama, atau NIK" aria-label="Cari Nomor RM, nama, atau NIK">
+            <select class="field-control" id="bloodFilter" aria-label="Filter golongan darah">
+              <option value="">Semua golongan darah</option>
+              <option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option>
+              <option value="Tidak diketahui">Tidak diketahui</option><option value="Belum diisi">Belum diisi</option>
+            </select>
+          </div>
+          <button class="primary-button" type="button" id="addPatient">+ Tambah pasien</button>
+        </div>
+        <p class="notice" id="patientNotice" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="patient-table">
+            <thead><tr><th>Nomor RM</th><th>Nama</th><th>NIK</th><th>Tempat Lahir</th><th>Tanggal Lahir</th><th>Alamat</th><th>Telepon</th><th>Golongan Darah</th><th>Agama</th><th>Aksi</th></tr></thead>
+            <tbody id="patientRows"></tbody>
+          </table>
+        </div>
+        <button class="text-button" type="button" id="showAll" data-expanded="false">Lihat semua →</button>
+      </section>
+      <footer>RekamMedis · Data pasien</footer>
+    </main>
+  </div>
+  <dialog id="patientDialog" aria-labelledby="formTitle">
+    <form class="patient-form" id="patientForm">
+      <div class="form-heading">
+        <div><h2 id="formTitle">Tambah pasien</h2><p>Lengkapi sembilan data pasien berikut.</p></div>
+        <button class="dialog-close" type="button" id="closeDialog" aria-label="Tutup">×</button>
+      </div>
+      <div class="form-field"><label for="patientRm">Nomor RM</label><input class="field-control" id="patientRm" name="rmNumber" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9/-]{3,20}" placeholder="RM-013" required></div>
+      <div class="form-field"><label for="patientName">Nama</label><input class="field-control" id="patientName" name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required></div>
+      <div class="form-field"><label for="patientNik">NIK</label><input class="field-control" id="patientNik" name="nik" type="text" inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" autocomplete="off" required><small>NIK harus terdiri dari 16 angka.</small></div>
+      <div class="form-field"><label for="patientBirthPlace">Tempat Lahir</label><input class="field-control" id="patientBirthPlace" name="birthPlace" type="text" minlength="2" maxlength="100" required></div>
+      <div class="form-field"><label for="patientBirthDate">Tanggal Lahir</label><input class="field-control" id="patientBirthDate" name="birthDate" type="date" required></div>
+      <div class="form-field"><label for="patientAddress">Alamat</label><textarea class="field-control" id="patientAddress" name="address" minlength="5" maxlength="250" rows="3" required></textarea></div>
+      <div class="form-field"><label for="patientPhone">Telepon</label><input class="field-control" id="patientPhone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="Contoh: 081234567890" required><small>Masukkan nomor telepon dengan 8–15 angka.</small></div>
+      <div class="form-field"><label for="patientBlood">Golongan Darah</label><select class="field-control" id="patientBlood" name="bloodType" required><option value="">Pilih golongan darah</option><option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option><option value="Tidak diketahui">Tidak diketahui</option></select></div>
+      <div class="form-field"><label for="patientReligion">Agama</label><input class="field-control" id="patientReligion" name="religion" type="text" minlength="2" maxlength="40" required></div>
+      <div class="form-actions"><button class="secondary-button" type="button" id="cancelForm">Batal</button><button class="primary-button" type="submit">Simpan pasien</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

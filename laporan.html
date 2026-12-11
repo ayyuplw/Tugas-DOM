@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Laporan — RekamMedis</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">✚</div><div><strong>RekamMedis</strong><small>Panel Administrasi</small></div></div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav>
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link" href="pasien.html"><span class="nav-icon">♙</span><span>Data Pasien</span></a>
+        <a class="nav-link active" href="laporan.html" aria-current="page"><span class="nav-icon">▤</span><span>Laporan</span></a>
+      </nav>
+      <div class="sidebar-note"><strong>Informasi</strong>Laporan dihitung langsung dari data pasien tersimpan pada browser ini.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">Aplikasi Rekam Medis</p><h1>Laporan Pasien</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="avatar" aria-label="Admin">AD</div></div>
+      </header>
+      <section class="welcome">
+        <div><h2>Ringkasan data pasien</h2><p>Laporan diperbarui otomatis mengikuti perubahan data pasien.</p></div>
+        <div class="period">Tanggal laporan: <span id="reportDate">—</span></div>
+      </section>
+      <section class="stats" aria-label="Statistik laporan pasien">
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Total Pasien</span><span class="stat-icon blue" aria-hidden="true">♙</span></div><div class="stat-number" id="reportTotal">0</div><div class="stat-foot">Seluruh pasien terdaftar</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Data Belum Lengkap</span><span class="stat-icon teal" aria-hidden="true">▣</span></div><div class="stat-number" id="reportIncomplete">0</div><div class="stat-foot">Pasien dengan satu atau lebih data kosong</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Golongan Darah Terdata</span><span class="stat-icon purple" aria-hidden="true">+</span></div><div class="stat-number" id="reportKnownBlood">0</div><div class="stat-foot">Pasien dengan golongan darah diketahui</div></article>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Pasien Menurut Golongan Darah</h2><p>Jumlah dan persentase berdasarkan data pasien yang tersimpan.</p></div></div>
+        <div class="report-actions"><button class="primary-button" type="button" id="printReport">Cetak laporan</button></div>
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead><tr><th>Golongan Darah</th><th>Jumlah Pasien</th><th>Persentase</th></tr></thead>
+            <tbody id="reportRows"></tbody>
+            <tfoot><tr><th>Total</th><th id="reportFooterTotal">—</th><th id="reportFooterPercent">100%</th></tr></tfoot>
+          </table>
+        </div>
+        <p class="blood-note">Ringkasan golongan darah berasal dari data pasien saat ini dan berubah otomatis saat data ditambah, diperbarui, atau dihapus.</p>
+      </section>
+      <footer>RekamMedis · Laporan pasien</footer>
+    </main>
+  </div>
+</body>
+</html>
